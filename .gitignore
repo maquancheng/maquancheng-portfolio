@@ -1,0 +1,4 @@
+node_modules/
+data/uploads/*
+data/qr-test.svg
+!data/uploads/.gitkeep

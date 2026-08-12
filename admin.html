@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>作品集管理台</title><link rel="stylesheet" href="admin.css"></head>
+<body>
+  <header><a href="/">← 查看作品集</a><strong>作品集管理台</strong><button id="shareButton">分享与二维码</button></header>
+  <main>
+    <section class="intro"><span>PORTFOLIO STUDIO</span><h1>上传素材，自动整理<br>成适合展示的项目。</h1><p>一次选择同一项目的图片、视频、PDF 或附件。系统会识别素材类型、优化展示顺序，并生成可编辑的标题与介绍。</p></section>
+    <section class="upload-card">
+      <form id="uploadForm">
+        <label class="drop-zone" id="dropZone"><input id="files" name="files" type="file" multiple accept="image/*,video/*,.pdf,.doc,.docx,.ppt,.pptx,.zip"><b>把素材拖到这里</b><span>或点击选择文件 · 单个文件最大 100MB</span><small id="fileSummary">支持图片、视频、PDF 和常用附件</small></label>
+        <div class="fields"><label>项目名称<input name="title" placeholder="不填则根据文件名生成"></label><label>项目分类<input name="category" placeholder="如：品牌设计 / 产品设计"></label><label class="wide">一句话介绍<textarea name="summary" rows="3" placeholder="不填则根据素材类型生成"></textarea></label><label>我的职责<input name="role" placeholder="如：独立完成 / UI 设计"></label><label>年份<input name="year" placeholder="2026"></label></div>
+        <button class="publish" type="submit">整理并发布项目 <span>→</span></button><p class="progress" id="progress"></p>
+      </form>
+    </section>
+    <section class="projects"><div class="section-title"><div><span>PUBLISHED</span><h2>已发布项目</h2></div><p>内容更新后，公开网址会立即同步。</p></div><div id="projectList" class="project-list"></div></section>
+  </main>
+  <dialog id="shareDialog"><button class="close" aria-label="关闭">×</button><h2>分享作品集</h2><p>部署到公网后，复制网址或让对方扫描二维码即可查看。</p><img id="qr" alt="作品集网址二维码"><div class="url-row"><input id="shareUrl" readonly><button id="copyUrl">复制</button></div></dialog>
+  <script src="admin.js"></script>
+</body></html>
