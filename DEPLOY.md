@@ -1,5 +1,7 @@
 # Render 长期部署
 
+当前正式服务：<https://maquancheng-portfolio.onrender.com>
+
 ## 推荐方案：固定服务 + 持久化磁盘
 
 使用 `render-persistent.yaml`（部署前将它改名为 `render.yaml`）。该方案适合长期运行，并能保留管理台后续上传的文件。

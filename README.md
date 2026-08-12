@@ -1,5 +1,7 @@
 # 智能求职作品集
 
+正式网址：<https://maquancheng-portfolio.onrender.com>
+
 这是一个可部署的网站，包含：
 
 - 公开作品集：`/`
@@ -57,9 +59,9 @@ npm start
 
 生产部署配置见 `DEPLOY.md`。默认 `render.yaml` 使用免费固定网址方案；需要让管理台上传内容永久保存时，可升级并使用 `render-persistent.yaml`。
 
-## 当前公网临时预览
+## 历史临时预览说明
 
-当前已通过 Cloudflare Quick Tunnel 建立临时公网通道。该地址仅在本机的 Node 服务和 `cloudflared` 进程持续运行时有效，电脑关机、网络中断或进程退出后会失效。正式投递应部署为固定域名或固定托管网址。
+项目开发阶段曾使用 Cloudflare Quick Tunnel 预览，现已部署至 Render 固定网址。简历和二维码应只使用上方正式网址，不再使用任何 `trycloudflare.com` 临时地址。
 
 管理页面及项目写操作使用 `ADMIN_PASSWORD` 环境变量保护；公开部署时必须设置一个新的高强度密码，不要将密码写入代码或提交到仓库。
 
