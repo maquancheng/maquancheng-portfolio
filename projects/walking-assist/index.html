@@ -27,8 +27,8 @@
         </div>
       </div>
       <figure class="hero-visual">
-        <img src="assets/robot-overview.webp" alt="智能辅助行走机器人整体结构示意图">
-        <figcaption><span>01—14</span> 整机部件标注 · 数字样机</figcaption>
+        <img src="assets/robot-overview-clean.webp" alt="无标注的智能辅助行走机器人整体数字样机">
+        <figcaption>整机数字样机</figcaption>
       </figure>
     </section>
 
@@ -53,9 +53,9 @@
           <p>步长、步宽、重心轨迹、躯干角速度与横向加速度经过多参数融合，划分自然、警戒和危险状态；机械系统对应执行低阻抗跟随、稳定化辅助或防跌倒保护。</p>
         </div>
         <div class="mode-flow" aria-label="分级辅助控制流程">
-          <div><span>自然状态</span><strong>低阻抗跟随</strong></div><i>→</i>
-          <div><span>警戒状态</span><strong>减速 · 增阻尼</strong></div><i>→</i>
-          <div><span>危险状态</span><strong>制动 · 环抱 · 气囊</strong></div>
+          <div><span>01 · 自然状态</span><strong>低阻抗跟随</strong><small>保持自然步态与移动自由度</small></div>
+          <div><span>02 · 警戒状态</span><strong>减速 · 增阻尼</strong><small>抑制异常偏移并增强稳定辅助</small></div>
+          <div><span>03 · 危险状态</span><strong>制动 · 环抱 · 气囊</strong><small>快速建立柔性防跌倒保护边界</small></div>
         </div>
         <figure class="wide-figure dark-figure"><img src="assets/risk-workflow.webp" alt="多参数步态风险融合判定流程"><figcaption>多参数步态风险融合判定流程</figcaption></figure>
       </div>

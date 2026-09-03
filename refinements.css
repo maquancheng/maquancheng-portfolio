@@ -1,0 +1,12 @@
+.contact-inline a { font-size: 15px; }
+.credential-strip b { font-size: 15px; }
+.credential-strip span { font-size: 12px; line-height: 1.5; }
+.section-heading > p { max-width: 430px; font-size: 16px; }
+.results strong small { font-size: 12px; font-weight: 600; }
+
+@media (max-width: 560px) {
+  .contact-inline a { font-size: 14px; }
+  .credential-strip b { font-size: 14px; }
+  .credential-strip span { font-size: 11px; }
+  .section-heading > p { font-size: 15px; }
+}

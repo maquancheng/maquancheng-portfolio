@@ -1,0 +1,17 @@
+.kicker, .section-tag { font-size: 13px; }
+.hero h1 { font-size: clamp(58px, 6.4vw, 86px); }
+.meta small { font-size: 12px; }
+.meta b { font-size: 14px; }
+.problem-copy > p, .system-head > p { font-size: 16px; }
+.pain-grid h3 { font-size: 20px; }
+.pain-grid p { font-size: 15px; }
+.flow span { font-size: 16px; }
+
+@media (max-width: 560px) {
+  .kicker, .section-tag { font-size: 12px; }
+  .hero h1 { font-size: 50px; }
+  .meta small { font-size: 11px; }
+  .meta b { font-size: 13px; }
+  .problem-copy > p, .system-head > p, .pain-grid p { font-size: 14px; }
+  .flow span { font-size: 14px; }
+}
