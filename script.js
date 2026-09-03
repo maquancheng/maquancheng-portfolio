@@ -22,12 +22,38 @@ window.portfolioToastTimer = window.setTimeout(() => toast.classList.remove('sho
 
 const escapeHtml = (value) => String(value || '').replace(/[&<>'"]/g, (c) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', "'":'&#39;', '"':'&quot;' }[c]));
 
+const editableSelector = 'main h1, main h2, main h3, main p, main time, main .results strong, main .results span, footer span';
+function prepareEditableElements() {
+  document.querySelectorAll(editableSelector).forEach((element, index) => {
+    element.dataset.editId = `edit-${index}`;
+  });
+}
+function applySiteSettings(settings) {
+  Object.entries(settings?.elements || {}).forEach(([id, item]) => {
+    const element = document.querySelector(`[data-edit-id="${id}"]`);
+    if (!element) return;
+    if (typeof item.text === 'string' && !element.children.length) element.textContent = item.text;
+    const style = item.style || {};
+    if (style.fontSize) element.style.fontSize = `${style.fontSize}px`;
+    if (style.fontFamily && style.fontFamily !== 'inherit') element.style.fontFamily = style.fontFamily;
+    if (style.fontWeight) element.style.fontWeight = style.fontWeight;
+    if (style.color) element.style.color = style.color;
+    if (style.textAlign) element.style.textAlign = style.textAlign;
+    if (style.fontStyle) element.style.fontStyle = style.fontStyle;
+    if (style.textDecoration) element.style.textDecoration = style.textDecoration;
+    if (style.letterSpacing !== undefined) element.style.letterSpacing = `${style.letterSpacing}px`;
+    if (style.lineHeight !== undefined) element.style.lineHeight = style.lineHeight;
+  });
+}
+
 async function loadUploadedProjects() {
   try {
     const data = await fetch('/api/portfolio').then((response) => {
       if (!response.ok) throw new Error('API unavailable');
       return response.json();
     });
+    prepareEditableElements();
+    if (!new URLSearchParams(location.search).has('editor')) applySiteSettings(data.siteSettings);
     if (!data.projects?.length) return;
     const container = document.querySelector('#dynamicProjects');
     if (!container) return;
@@ -40,6 +66,8 @@ async function loadUploadedProjects() {
       </article>`).join('');
   } catch (_) { /* 双击静态预览时保留示例项目 */ }
 }
+
+prepareEditableElements();
 
 function renderAsset(asset) {
   const name = escapeHtml(asset.name);

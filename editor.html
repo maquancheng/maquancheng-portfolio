@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>可视化编辑器｜马全成作品集</title>
+  <link rel="stylesheet" href="editor.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="editor-brand"><span>MQC</span><div><strong>作品集可视化编辑器</strong><small>仅管理员可用</small></div></div>
+    <div class="viewport-tools" aria-label="预览尺寸">
+      <button class="active" data-view="desktop">桌面</button>
+      <button data-view="mobile">手机</button>
+    </div>
+    <div class="top-actions">
+      <a href="/" target="_blank">打开网站 ↗</a>
+      <button id="exportSettings">导出配置</button>
+      <label class="import-button">导入配置<input id="importSettings" type="file" accept="application/json,.json"></label>
+      <button class="publish" id="publishSettings">保存并发布</button>
+    </div>
+  </header>
+
+  <main class="editor-shell">
+    <section class="stage" id="stage">
+      <div class="stage-note"><span class="status-dot"></span><span id="saveStatus">点击预览中的文字开始编辑</span></div>
+      <div class="canvas"><iframe id="portfolioFrame" title="作品集实时预览" src="/"></iframe></div>
+    </section>
+
+    <aside class="inspector">
+      <div class="inspector-head"><span>文字属性</span><b id="selectionName">尚未选择</b></div>
+      <div class="empty-selection" id="emptySelection"><i>Ｔ</i><p>点击左侧网页中的标题或段落，即可像编辑 PPT 文本一样调整样式。</p></div>
+      <form id="textControls" hidden>
+        <label class="field full">文字内容<textarea id="textValue" rows="5"></textarea><small id="textHint"></small></label>
+        <label class="field full">字体
+          <select id="fontFamily">
+            <option value="inherit">跟随网站默认</option>
+            <option value="Microsoft YaHei">微软雅黑</option>
+            <option value="PingFang SC">苹方</option>
+            <option value="Segoe UI">Segoe UI</option>
+            <option value="Arial">Arial</option>
+            <option value="Georgia">Georgia</option>
+            <option value="Times New Roman">Times New Roman</option>
+            <option value="monospace">等宽字体</option>
+          </select>
+        </label>
+        <div class="field-grid">
+          <label class="field">字号（px）<input id="fontSize" type="number" min="10" max="120" step="1"></label>
+          <label class="field">字重
+            <select id="fontWeight"><option>400</option><option>500</option><option>600</option><option>700</option><option>800</option><option>900</option></select>
+          </label>
+        </div>
+        <label class="range-field">字号滑杆<input id="fontSizeRange" type="range" min="10" max="120" step="1"></label>
+        <div class="field-grid">
+          <label class="field">字间距（px）<input id="letterSpacing" type="number" min="-3" max="20" step=".1"></label>
+          <label class="field">行距<input id="lineHeight" type="number" min=".8" max="3" step=".05"></label>
+        </div>
+        <label class="color-field">文字颜色<input id="textColor" type="color"><span id="colorValue">#171714</span></label>
+        <div class="button-group" aria-label="文字样式">
+          <button type="button" id="italicButton"><i>I</i></button>
+          <button type="button" id="underlineButton"><u>U</u></button>
+          <button type="button" data-align="left">左对齐</button>
+          <button type="button" data-align="center">居中</button>
+          <button type="button" data-align="right">右对齐</button>
+        </div>
+        <button class="reset-selected" type="button" id="resetSelected">恢复所选文字</button>
+      </form>
+      <div class="inspector-foot">
+        <button id="resetAll" type="button">恢复全部默认样式</button>
+        <p>当前为 Render 免费服务，在线修改会保存在服务器运行空间中；重新部署前建议先导出配置备份。</p>
+      </div>
+    </aside>
+  </main>
+  <script src="editor.js"></script>
+</body>
+</html>

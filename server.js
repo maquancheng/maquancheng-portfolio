@@ -14,7 +14,7 @@ const UPLOAD_DIR = path.join(DATA_DIR, 'uploads');
 const DATA_FILE = path.join(DATA_DIR, 'portfolio.json');
 
 fs.mkdirSync(UPLOAD_DIR, { recursive: true });
-if (!fs.existsSync(DATA_FILE)) fs.writeFileSync(DATA_FILE, JSON.stringify({ projects: [] }, null, 2));
+if (!fs.existsSync(DATA_FILE)) fs.writeFileSync(DATA_FILE, JSON.stringify({ projects: [], siteSettings: { elements: {} } }, null, 2));
 
 const safeName = (name) => name.normalize('NFKC').replace(/[^\p{L}\p{N}._-]+/gu, '-').replace(/^-+|-+$/g, '');
 const storage = multer.diskStorage({
@@ -40,10 +40,18 @@ function requireAdmin(req, res, next) {
 }
 
 app.use('/admin.html', requireAdmin);
+app.use('/editor.html', requireAdmin);
 app.use('/api/projects', (req, res, next) => req.method === 'GET' ? next() : requireAdmin(req, res, next));
+app.use('/api/site-settings', requireAdmin);
 app.use(express.static(ROOT, { extensions: ['html'] }));
 
-const readData = () => JSON.parse(fs.readFileSync(DATA_FILE, 'utf8'));
+const readData = () => {
+  const data = JSON.parse(fs.readFileSync(DATA_FILE, 'utf8'));
+  if (!Array.isArray(data.projects)) data.projects = [];
+  if (!data.siteSettings || typeof data.siteSettings !== 'object') data.siteSettings = { elements: {} };
+  if (!data.siteSettings.elements || typeof data.siteSettings.elements !== 'object') data.siteSettings.elements = {};
+  return data;
+};
 const writeData = (data) => fs.writeFileSync(DATA_FILE, JSON.stringify(data, null, 2));
 const humanize = (filename) => path.parse(filename).name
   .replace(/^\d{8,}[-_]?/, '').replace(/[-_]+/g, ' ').replace(/\s+/g, ' ').trim();
@@ -51,6 +59,50 @@ const kindOf = (mimetype) => mimetype.startsWith('image/') ? 'image' : mimetype.
 
 app.get('/api/portfolio', (_, res) => res.json(readData()));
 app.get('/health', (_, res) => res.status(200).json({ status: 'ok' }));
+
+const allowedFonts = new Set([
+  'inherit', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'Georgia', 'Times New Roman', 'monospace'
+]);
+const allowedWeights = new Set(['400', '500', '600', '700', '800', '900']);
+const allowedAlignments = new Set(['left', 'center', 'right', 'justify']);
+const colorPattern = /^(#[0-9a-f]{3}|#[0-9a-f]{6})$/i;
+const numberInRange = (value, min, max) => {
+  const number = Number(value);
+  return Number.isFinite(number) ? Math.min(max, Math.max(min, number)) : undefined;
+};
+function sanitizeSiteSettings(input) {
+  const elements = {};
+  const source = input?.elements && typeof input.elements === 'object' ? input.elements : {};
+  Object.entries(source).slice(0, 200).forEach(([id, item]) => {
+    if (!/^edit-\d{1,3}$/.test(id) || !item || typeof item !== 'object') return;
+    const clean = { style: {} };
+    if (typeof item.text === 'string') clean.text = item.text.slice(0, 2000);
+    const style = item.style && typeof item.style === 'object' ? item.style : {};
+    const fontSize = numberInRange(style.fontSize, 10, 120);
+    const letterSpacing = numberInRange(style.letterSpacing, -3, 20);
+    const lineHeight = numberInRange(style.lineHeight, .8, 3);
+    if (fontSize !== undefined) clean.style.fontSize = fontSize;
+    if (letterSpacing !== undefined) clean.style.letterSpacing = letterSpacing;
+    if (lineHeight !== undefined) clean.style.lineHeight = lineHeight;
+    if (allowedFonts.has(style.fontFamily)) clean.style.fontFamily = style.fontFamily;
+    if (allowedWeights.has(String(style.fontWeight))) clean.style.fontWeight = String(style.fontWeight);
+    if (allowedAlignments.has(style.textAlign)) clean.style.textAlign = style.textAlign;
+    if (style.fontStyle === 'normal' || style.fontStyle === 'italic') clean.style.fontStyle = style.fontStyle;
+    if (style.textDecoration === 'none' || style.textDecoration === 'underline') clean.style.textDecoration = style.textDecoration;
+    if (colorPattern.test(style.color || '')) clean.style.color = style.color;
+    if (!Object.keys(clean.style).length) delete clean.style;
+    if ('text' in clean || clean.style) elements[id] = clean;
+  });
+  return { elements, updatedAt: new Date().toISOString() };
+}
+
+app.get('/api/site-settings', (_, res) => res.json(readData().siteSettings));
+app.put('/api/site-settings', (req, res) => {
+  const data = readData();
+  data.siteSettings = sanitizeSiteSettings(req.body);
+  writeData(data);
+  res.json(data.siteSettings);
+});
 
 app.post('/api/projects', upload.array('files', 30), (req, res) => {
   if (!req.files?.length) return res.status(400).json({ error: '请至少上传一个素材文件。' });
