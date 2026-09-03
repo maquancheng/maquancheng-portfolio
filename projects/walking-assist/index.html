@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="马全成：老龄辅助行走机器人机械结构设计与稳定性分析项目案例。">
+  <title>老龄辅助行走机器人｜马全成作品集</title>
+  <link rel="stylesheet" href="case.css">
+</head>
+<body id="top">
+  <header class="site-header">
+    <a href="/#work">← 返回作品集</a>
+    <span>ROBOTICS CASE · 2025—至今</span>
+    <a href="#architecture">结构方案 ↓</a>
+  </header>
+
+  <main>
+    <section class="hero shell">
+      <div class="hero-copy">
+        <p class="kicker">硕士课题 · 机器人结构 · 人机工程</p>
+        <h1>让行走辅助，<br><em>跟得上，也接得住。</em></h1>
+        <p class="intro">面向老年用户室内与社区短距离行走场景，设计一套将全向移动、尺寸适配、环抱支撑与柔性防跌倒保护集成在同一机械平台上的智能助行机器人。</p>
+        <div class="hero-meta">
+          <div><small>项目角色</small><strong>个人 · 结构设计 / 分析</strong></div>
+          <div><small>设计方法</small><strong>SolidWorks · 结构计算 · 有限元</strong></div>
+          <div><small>当前阶段</small><strong>方案设计与数字样机</strong></div>
+        </div>
+      </div>
+      <figure class="hero-visual">
+        <img src="assets/robot-overview.webp" alt="智能辅助行走机器人整体结构示意图">
+        <figcaption><span>01—14</span> 整机部件标注 · 数字样机</figcaption>
+      </figure>
+    </section>
+
+    <section class="brief shell">
+      <p class="section-tag">01 / 设计命题</p>
+      <div class="brief-grid">
+        <h2>不是给传统助行器装上电机，<br>而是重新组织“人—机—环境”的关系。</h2>
+        <p>传统助行器以被动支撑为主，面对突然抓扶、侧向偏移和步态异常时响应有限。项目从人体尺寸、自然步态和偏心受力出发，把舒适扶持、室内机动与异常保护转化为可计算、可建模的结构约束。</p>
+      </div>
+      <div class="challenge-grid">
+        <article><b>01</b><h3>贴近，但不能干涉</h3><p>支撑边界要足够靠近身体，同时避开足部迈步、膝部摆动与躯干自然侧摆空间。</p></article>
+        <article><b>02</b><h3>灵活，但必须稳定</h3><p>底盘既要通过门洞、床边和狭窄走廊，也要抵抗单侧倚靠与突然拉拽带来的倾覆力矩。</p></article>
+        <article><b>03</b><h3>保护，但避免刚性冲击</h3><p>危险状态下需要快速形成周向支撑，同时分散人体与刚性结构接触时的局部压力。</p></article>
+      </div>
+    </section>
+
+    <section class="strategy">
+      <div class="shell">
+        <p class="section-tag light">02 / 设计逻辑</p>
+        <div class="strategy-head">
+          <h2>把风险识别映射成机械动作，形成分级辅助链路。</h2>
+          <p>步长、步宽、重心轨迹、躯干角速度与横向加速度经过多参数融合，划分自然、警戒和危险状态；机械系统对应执行低阻抗跟随、稳定化辅助或防跌倒保护。</p>
+        </div>
+        <div class="mode-flow" aria-label="分级辅助控制流程">
+          <div><span>自然状态</span><strong>低阻抗跟随</strong></div><i>→</i>
+          <div><span>警戒状态</span><strong>减速 · 增阻尼</strong></div><i>→</i>
+          <div><span>危险状态</span><strong>制动 · 环抱 · 气囊</strong></div>
+        </div>
+        <figure class="wide-figure dark-figure"><img src="assets/risk-workflow.webp" alt="多参数步态风险融合判定流程"><figcaption>多参数步态风险融合判定流程</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="ergonomics shell">
+      <p class="section-tag">03 / 人机工程</p>
+      <div class="split-heading">
+        <h2>用尺寸区间覆盖用户，<br>用空间包络留出自然步态。</h2>
+        <p>基于 GB/T 10000—2023 的成年人体尺寸并考虑老年姿态修正，以 P5—P95 为适配边界。扶手、躯干包络和底盘分别对应可达性、容纳性与稳定性约束。</p>
+      </div>
+      <div class="ergonomics-layout">
+        <figure><img src="assets/ergonomic-envelope.webp" alt="辅助行走机器人人机工程关键尺寸示意图"><figcaption>站姿 / 坐姿关键尺寸与支撑力模型</figcaption></figure>
+        <div class="metric-stack">
+          <div><strong>800—1150 <small>mm</small></strong><span>扶手高度调节范围</span></div>
+          <div><strong>520—650 <small>mm</small></strong><span>环抱支撑内部有效宽度</span></div>
+          <div><strong>30—40 <small>mm</small></strong><span>扶手握持直径</span></div>
+          <div><strong>750—900 <small>mm</small></strong><span>前后包络空间</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="architecture" id="architecture">
+      <div class="shell">
+        <p class="section-tag light">04 / 系统架构</p>
+        <div class="architecture-head">
+          <h2>五类功能模块，构成开放进入、闭合保护的 U 型支撑平台。</h2>
+          <p>模块化边界便于分别设计、装配和校核，同时让移动、调高、支撑和防护在整机层面协同工作。</p>
+        </div>
+        <figure class="exploded"><img src="assets/modular-exploded.webp" alt="辅助行走机器人模块化结构爆炸图"><figcaption>全向底盘 · 伸缩支撑 · 环抱支撑 · 柔性气囊机械臂 · 感知与控制安装</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="modules shell">
+      <p class="section-tag">05 / 关键机构</p>
+      <article class="module feature-module">
+        <figure><img src="assets/chassis-motion.webp" alt="四轮麦克纳姆全向底盘运动示意图"></figure>
+        <div><span>01 · 全向移动底盘</span><h2>不改变朝向，也能完成横向微调。</h2><p>四个麦克纳姆轮靠近底盘支撑边界布置，实现前进、横移和原地转向。电池、驱动器、气泵与储气罐低位安装，兼顾室内机动、抗倾覆与维护路径。</p><ul><li>四轮独立驱动 · 平面三自由度</li><li>主梁与横向加强梁形成承力框架</li><li>重部件低置，扩大有效恢复力矩</li></ul></div>
+      </article>
+      <div class="module-grid">
+        <article class="module"><figure><img src="assets/telescopic-column.webp" alt="伸缩立柱结构示意图"></figure><div><span>02 · 伸缩支撑</span><h3>梯形丝杠升降立柱</h3><p>内外套管、导向块与丝杠机构协同调高，并将上部扶持载荷连续传递到底盘。</p></div></article>
+        <article class="module"><figure><img src="assets/embracing-arms.webp" alt="环抱式机械臂开启和闭合示意图"></figure><div><span>03 · 环抱式机械臂</span><h3>开放进入，闭合守护</h3><p>两条背侧机械臂旋转闭合，与前侧 U 型支撑共同形成近似 360° 的保护边界。</p></div></article>
+      </div>
+    </section>
+
+    <section class="soft-safety">
+      <div class="shell">
+        <p class="section-tag light">06 / 刚柔耦合保护</p>
+        <div class="soft-grid">
+          <div><h2>平时隐藏，风险触发；<br>先柔性缓冲，再刚性承载。</h2><p>折叠气囊布置于 U 型支撑架与闭合机械臂内侧。检测到异常倾斜、突然拉拽或步态突变后，控制阀组按跌倒方向触发对应区域，形成宽面软接触；风险解除后泄压复位。</p></div>
+          <ol><li><b>01</b><span>收纳</span><small>气囊贴合支撑架内壁，不干涉正常行走</small></li><li><b>02</b><span>预警</span><small>姿态、扶手力或视觉信号识别异常</small></li><li><b>03</b><span>充气</span><small>对应分区快速展开并分散接触压力</small></li><li><b>04</b><span>复位</span><small>限压与泄压控制保证可重复使用</small></li></ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="validation shell">
+      <p class="section-tag">07 / 计算与校核</p>
+      <div class="split-heading">
+        <h2>稳定性不是一句“安全”，<br>而是力矩、载荷和结构路径。</h2>
+        <p>以 6061 铝合金主承力结构建立有限元简化模型，重点观察立柱根部、U 型支撑架连接处和机械臂关节安装座等载荷转折部位。</p>
+      </div>
+      <div class="validation-grid">
+        <figure><img src="assets/stability-map.webp" alt="底盘半宽和扶手高度对稳定裕度的影响图"><figcaption>扶手高度 × 底盘半宽：稳定裕度综合折中</figcaption></figure>
+        <figure><img src="assets/load-path.webp" alt="辅助行走机器人载荷传递路径示意图"><figcaption>人体载荷 → 支撑架 → 立柱 → 底盘 → 地面</figcaption></figure>
+      </div>
+      <div class="validation-metrics">
+        <div><strong>120 <small>kg</small></strong><span>最大设计用户质量</span></div>
+        <div><strong>200 <small>N</small></strong><span>等效横向拉拽载荷</span></div>
+        <div><strong>1200 <small>N</small></strong><span>垂向承载校核载荷</span></div>
+        <div><strong>6061</strong><span>主承力结构铝合金</span></div>
+      </div>
+      <p class="result-note">方案阶段校核显示，危险区域集中于预期的连接与载荷转折部位；整机主承力骨架和背侧闭合机械臂满足当前结构设计要求。下一阶段将结合样机加工与实验进一步验证。</p>
+    </section>
+
+    <section class="outcome">
+      <div class="shell">
+        <p class="section-tag light">08 / 项目产出</p>
+        <div class="outcome-grid">
+          <h2>把需求研究、结构建模和安全分析收束为一套可迭代数字样机。</h2>
+          <div><p>已完成整机及底盘、伸缩立柱、环抱支撑臂、柔性气囊机械臂等主要装配体；同步建立人机尺寸、轮系运动学、偏心载荷稳定性与结构校核逻辑。</p><div class="chips"><span>SolidWorks 装配</span><span>模块化结构</span><span>运动学模型</span><span>人机工程</span><span>稳定性分析</span><span>有限元校核</span></div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><a href="/#work">← 返回全部项目</a><span>马全成 · 机械工程作品集</span><a href="#top">回到顶部 ↑</a></footer>
+</body>
+</html>
