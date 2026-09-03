@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>可视化编辑器｜马全成作品集</title>
   <link rel="stylesheet" href="editor.css">
+  <style>
+    .top-actions .publish:disabled{cursor:wait;opacity:.7}
+    .save-toast{position:fixed;z-index:20;top:82px;right:18px;max-width:360px;padding:13px 16px;border-radius:6px;background:#222;color:#fff;font-size:12px;line-height:1.5;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+    .save-toast.saved{background:#247a3b}.save-toast.error{background:#b23a34}
+  </style>
 </head>
 <body>
   <header class="topbar">
@@ -17,7 +22,7 @@
       <a href="/" target="_blank">打开网站 ↗</a>
       <button id="exportSettings">导出配置</button>
       <label class="import-button">导入配置<input id="importSettings" type="file" accept="application/json,.json"></label>
-      <button class="publish" id="publishSettings">保存并发布</button>
+      <button class="publish" id="publishSettings" type="button">保存并发布</button>
     </div>
   </header>
 
@@ -71,6 +76,7 @@
       </div>
     </aside>
   </main>
+  <div class="save-toast" id="saveToast" role="status" aria-live="polite" hidden></div>
   <script src="editor.js"></script>
 </body>
 </html>

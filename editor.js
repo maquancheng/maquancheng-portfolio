@@ -17,15 +17,25 @@ const letterSpacing = document.querySelector('#letterSpacing');
 const lineHeight = document.querySelector('#lineHeight');
 const italicButton = document.querySelector('#italicButton');
 const underlineButton = document.querySelector('#underlineButton');
+const publishButton = document.querySelector('#publishSettings');
+const saveToast = document.querySelector('#saveToast');
 
 let settings = { elements: {} };
 let selected = null;
 let originals = new Map();
 let dirty = false;
+let toastTimer;
 
 const setStatus = (message, state = '') => {
   statusText.textContent = message;
   statusBar.className = `stage-note ${state}`.trim();
+};
+const showToast = (message, state) => {
+  window.clearTimeout(toastTimer);
+  saveToast.textContent = message;
+  saveToast.className = `save-toast ${state}`.trim();
+  saveToast.hidden = false;
+  toastTimer = window.setTimeout(() => { saveToast.hidden = true; }, state === 'error' ? 8000 : 4000);
 };
 const rgbToHex = (color) => {
   const parts = color.match(/\d+/g);
@@ -207,16 +217,33 @@ document.querySelector('#resetAll').addEventListener('click', () => {
   selectionName.textContent = '尚未选择';
 });
 
-document.querySelector('#publishSettings').addEventListener('click', async () => {
+publishButton.addEventListener('click', async () => {
+  if (publishButton.disabled) return;
+  publishButton.disabled = true;
+  publishButton.textContent = '正在保存…';
   setStatus('正在保存并发布…');
   try {
-    const response = await fetch('/api/site-settings', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(settings) });
-    if (!response.ok) throw new Error(await response.text());
+    const response = await fetch('/api/site-settings', {
+      method: 'PUT',
+      credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(settings)
+    });
+    if (response.status === 401) throw new Error('登录已失效，请关闭此页面后重新打开编辑器并登录');
+    if (response.status === 503) throw new Error('管理员密码尚未正确配置，请检查 Render 环境变量');
+    if (!response.ok) throw new Error((await response.text()) || `服务器返回 ${response.status}`);
     settings = await response.json();
     dirty = false;
     localStorage.removeItem('portfolio-editor-draft');
     setStatus('已保存，访客页面现在可以看到修改', 'saved');
-  } catch (error) { setStatus(`保存失败：${error.message}`, 'error'); }
+    showToast('保存成功，公开作品集已更新。', 'saved');
+  } catch (error) {
+    setStatus(`保存失败：${error.message}`, 'error');
+    showToast(`保存失败：${error.message}`, 'error');
+  } finally {
+    publishButton.disabled = false;
+    publishButton.textContent = '保存并发布';
+  }
 });
 document.querySelector('#exportSettings').addEventListener('click', () => {
   const blob = new Blob([JSON.stringify(settings, null, 2)], { type: 'application/json' });
